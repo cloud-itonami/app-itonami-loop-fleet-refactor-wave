@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-loop-fleet-refactor-wave
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.loopfleetrefactorwave.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-loop-fleet-refactor-wave")
+  (:iri-base "https://itonami.cloud/ns/loop-fleet-refactor-wave#")
+
+  (class :loop-fleet-refactor-wave/FleetRepository
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/repoSlug :loop-fleet-refactor-wave/orgPath :loop-fleet-refactor-wave/languageHint :loop-fleet-refactor-wave/isSuperprojectMember :loop-fleet-refactor-wave/lastScannedAt])
+    (:invariant "A RefactorWave must not exceed its declared tickCount; execution halts when the bound is reached.")
+    (:meaning "Invariant enforcer"))
+
+  (class :loop-fleet-refactor-wave/RefactorWave
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/waveNumber :loop-fleet-refactor-wave/tickCount :loop-fleet-refactor-wave/status :loop-fleet-refactor-wave/startedAt :loop-fleet-refactor-wave/completedAt])
+    (:invariant "CandidateHeuristic.isPurePredicate must be true; heuristics must be side-effect-free .cljc predicates.")
+    (:meaning "Type constraint"))
+
+  (class :loop-fleet-refactor-wave/CandidateHeuristic
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/heuristicName :loop-fleet-refactor-wave/sourceNamespace :loop-fleet-refactor-wave/isPurePredicate :loop-fleet-refactor-wave/matchCount :loop-fleet-refactor-wave/lastEvaluatedAt])
+    (:invariant "This ontology must not own domain scoring truth; acceptance criteria live externally per the loop- taxonomy :must-not :own-domain-scoring-tr")
+    (:meaning "Governance invariant"))
+
+  (class :loop-fleet-refactor-wave/WaveOutcome
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/adrReference :loop-fleet-refactor-wave/ledgerPath :loop-fleet-refactor-wave/repositoriesTouched :loop-fleet-refactor-wave/testsPassed :loop-fleet-refactor-wave/recordedAt])
+    (:invariant "Every WaveOutcome must have both an adrReference and a ledgerPath; outcomes are mirrored in the superproject ADR and ~/.itonami/ ledgers.")
+    (:meaning "Persistence invariant"))
+
+  (class :loop-fleet-refactor-wave/MissionObjective
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/missionLabel :loop-fleet-refactor-wave/objectiveDescription :loop-fleet-refactor-wave/sourceFile :loop-fleet-refactor-wave/isActive :loop-fleet-refactor-wave/createdByTick])
+    (:invariant "OrchestratorTick.residentRole must match the loop- role prefix; the orchestrator runs as a resident actor per manifest/repository-rules.edn")
+    (:meaning "Identity invariant"))
+
+  (class :loop-fleet-refactor-wave/OrchestratorTick
+    (:extends [:kotoba/Resource])
+    (:implements [:loop-fleet-refactor-wave/DomainGovernedArtifact])
+    (:primary-key :loop-fleet-refactor-wave/entityId)
+    (:required [:loop-fleet-refactor-wave/entityId :loop-fleet-refactor-wave/tickNumber :loop-fleet-refactor-wave/executedAt :loop-fleet-refactor-wave/durationMs :loop-fleet-refactor-wave/producedOutcome :loop-fleet-refactor-wave/residentRole])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single execution tick of the resident loop orchestrator that advances one bounded wave."))
+
+  (relation :loop-fleet-refactor-wave/waveContainsCandidate
+    (:from :loop-fleet-refactor-wave/RefactorWave)
+    (:to :loop-fleet-refactor-wave/FleetRepository)
+    (:foreign-key :loop-fleet-refactor-wave/entityId))
+
+  (relation :loop-fleet-refactor-wave/heuristicEvaluatesRepository
+    (:from :loop-fleet-refactor-wave/CandidateHeuristic)
+    (:to :loop-fleet-refactor-wave/FleetRepository)
+    (:foreign-key :loop-fleet-refactor-wave/entityId))
+
+  (relation :loop-fleet-refactor-wave/waveProducedOutcome
+    (:from :loop-fleet-refactor-wave/RefactorWave)
+    (:to :loop-fleet-refactor-wave/WaveOutcome)
+    (:foreign-key :loop-fleet-refactor-wave/entityId))
+
+  (relation :loop-fleet-refactor-wave/missionDrivesWave
+    (:from :loop-fleet-refactor-wave/MissionObjective)
+    (:to :loop-fleet-refactor-wave/RefactorWave)
+    (:foreign-key :loop-fleet-refactor-wave/entityId))
+
+  (relation :loop-fleet-refactor-wave/tickExecutedWave
+    (:from :loop-fleet-refactor-wave/OrchestratorTick)
+    (:to :loop-fleet-refactor-wave/RefactorWave)
+    (:foreign-key :loop-fleet-refactor-wave/entityId))
+
+  (action :loop-fleet-refactor-wave/discover-candidates
+    (:target :loop-fleet-refactor-wave/FleetRepository)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets."))
+
+  (action :loop-fleet-refactor-wave/advance-wave
+    (:target :loop-fleet-refactor-wave/RefactorWave)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the current wave by one tick, applying the active mission's refactoring steps to candidate repositories."))
+
+  (action :loop-fleet-refactor-wave/record-wave-outcome
+    (:target :loop-fleet-refactor-wave/WaveOutcome)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers."))
+
+  (action :loop-fleet-refactor-wave/register-mission
+    (:target :loop-fleet-refactor-wave/MissionObjective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new mission objective (e.g. Mission A or Mission B) into the active wave sequence."))
+
+  (action :loop-fleet-refactor-wave/execute-orchestrator-tick
+    (:target :loop-fleet-refactor-wave/OrchestratorTick)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet."))
+
+)
