@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CandidateHeuristic,
   FleetRepository,
+  RepositoryAnchor,
   MissionObjective,
+  SekaiShushuDomain,
   OrchestratorTick,
   RefactorWave,
   WaveOutcome,

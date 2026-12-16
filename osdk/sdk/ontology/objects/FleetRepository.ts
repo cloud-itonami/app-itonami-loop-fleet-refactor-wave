@@ -18,25 +18,42 @@ import type {
 
 export namespace FleetRepository {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complexityScore'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuperprojectMember'
-    | 'languageHint'
+    | 'heuristicId'
+    | 'isCandidate'
     | 'lastScannedAt'
-    | 'orgPath'
-    | 'repoSlug'
+    | 'ontologyVerificationState'
+    | 'refactorStatus'
+    | 'repoId'
+    | 'repoPath'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waveId';
 
   export interface Links {
     readonly containingWave: $SingleLinkAccessor<RefactorWave>;
-    readonly evaluatingHeuristic: $SingleLinkAccessor<CandidateHeuristic>;
+    readonly identifyingHeuristic: $SingleLinkAccessor<CandidateHeuristic>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplexityScore'
+     */
+    readonly complexityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -52,12 +69,6 @@ export namespace FleetRepository {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,15 +81,15 @@ export namespace FleetRepository {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuperprojectMember'
+     *   display name: 'HeuristicId'
      */
-    readonly isSuperprojectMember: $PropType['boolean'] | undefined;
+    readonly heuristicId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanguageHint'
+     *   display name: 'IsCandidate'
      */
-    readonly languageHint: $PropType['string'] | undefined;
+    readonly isCandidate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +99,33 @@ export namespace FleetRepository {
     /**
      *   property status: active
      *
-     *   display name: 'OrgPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orgPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepoSlug'
+     *   display name: 'RefactorStatus'
      */
-    readonly repoSlug: $PropType['string'] | undefined;
+    readonly refactorStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepoId'
+     */
+    readonly repoId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepoPath'
+     */
+    readonly repoPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +138,12 @@ export namespace FleetRepository {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveId'
+     */
+    readonly waveId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,16 +165,16 @@ export interface FleetRepository extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FleetRepository';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'repoId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FleetRepository.ObjectSet;
     props: FleetRepository.Props;
     linksType: FleetRepository.Links;
     strictProps: FleetRepository.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'repoId';
     apiName: 'FleetRepository';
-    description: 'An independent git repository under orgs/cloud-itonami/ that is a candidate for refactoring waves.';
+    description: 'An individual git repository within the cloud-itonami org tracked by the fleet orchestrator.';
     displayName: 'Fleet Repository';
     icon: {
       type: 'blueprint';
@@ -148,19 +183,31 @@ export interface FleetRepository extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingWave: $ObjectMetadata.Link<RefactorWave, false>;
-      evaluatingHeuristic: $ObjectMetadata.Link<CandidateHeuristic, false>;
+      identifyingHeuristic: $ObjectMetadata.Link<CandidateHeuristic, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'repoId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplexityScore'
+       */
+      complexityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +223,6 @@ export interface FleetRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -194,15 +235,15 @@ export interface FleetRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuperprojectMember'
+       *   display name: 'HeuristicId'
        */
-      isSuperprojectMember: $PropertyDef<'boolean', 'nullable', 'single'>;
+      heuristicId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanguageHint'
+       *   display name: 'IsCandidate'
        */
-      languageHint: $PropertyDef<'string', 'nullable', 'single'>;
+      isCandidate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +253,33 @@ export interface FleetRepository extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrgPath'
+       *   display name: 'OntologyVerificationState'
        */
-      orgPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepoSlug'
+       *   display name: 'RefactorStatus'
        */
-      repoSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      refactorStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepoId'
+       */
+      repoId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepoPath'
+       */
+      repoPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,10 +292,16 @@ export interface FleetRepository extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveId'
+       */
+      waveId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FleetRepository';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'repoId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +311,7 @@ export const FleetRepository = {
   type: 'object',
   apiName: 'FleetRepository',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'repoId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FleetRepository',

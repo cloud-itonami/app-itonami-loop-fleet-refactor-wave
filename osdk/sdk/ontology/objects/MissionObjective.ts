@@ -17,24 +17,33 @@ import type {
 
 export namespace MissionObjective {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdByTick'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'missionLabel'
-    | 'objectiveDescription'
-    | 'sourceFile'
+    | 'isResident'
+    | 'missionId'
+    | 'missionName'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'targetOrgs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivenWaves: RefactorWave.ObjectSet;
+    readonly governedWaves: RefactorWave.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +53,9 @@ export namespace MissionObjective {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedByTick'
-     */
-    readonly createdByTick: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +71,51 @@ export namespace MissionObjective {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsResident'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isResident: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionLabel'
+     *   display name: 'MissionId'
      */
-    readonly missionLabel: $PropType['string'] | undefined;
+    readonly missionId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObjectiveDescription'
+     *   display name: 'MissionName'
      */
-    readonly objectiveDescription: $PropType['string'] | undefined;
+    readonly missionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFile'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceFile: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Priority'
+     */
+    readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetOrgs'
+     */
+    readonly targetOrgs: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface MissionObjective extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MissionObjective';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'missionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MissionObjective.ObjectSet;
     props: MissionObjective.Props;
     linksType: MissionObjective.Links;
     strictProps: MissionObjective.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'missionId';
     apiName: 'MissionObjective';
-    description: 'A named mission (e.g. Mission A or Mission B) that defines the refactoring goal for a wave.';
+    description: 'A registered mission objective for the fleet refactor orchestrator, defining scope and intent.';
     displayName: 'Mission Objective';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MissionObjective extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenWaves: $ObjectMetadata.Link<RefactorWave, true>;
+      governedWaves: $ObjectMetadata.Link<RefactorWave, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'missionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +194,9 @@ export interface MissionObjective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedByTick'
-       */
-      createdByTick: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +212,51 @@ export interface MissionObjective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsResident'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isResident: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionLabel'
+       *   display name: 'MissionId'
        */
-      missionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      missionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObjectiveDescription'
+       *   display name: 'MissionName'
        */
-      objectiveDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      missionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFile'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceFile: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Priority'
+       */
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetOrgs'
+       */
+      targetOrgs: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface MissionObjective extends $ObjectTypeDefinition {
     };
     rid: 'ri.MissionObjective';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'missionId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const MissionObjective = {
   type: 'object',
   apiName: 'MissionObjective',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'missionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MissionObjective',

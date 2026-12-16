@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace discoverCandidates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complexityScore: {
+      displayName: 'ComplexityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace discoverCandidates {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,34 +47,52 @@ export namespace discoverCandidates {
       nullable: false;
       type: 'string';
     };
-    isSuperprojectMember: {
-      displayName: 'IsSuperprojectMember';
+    heuristicId: {
+      displayName: 'HeuristicId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    languageHint: {
-      displayName: 'LanguageHint';
+    isCandidate: {
+      displayName: 'IsCandidate';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
     lastScannedAt: {
       displayName: 'LastScannedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    orgPath: {
-      displayName: 'OrgPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    refactorStatus: {
+      displayName: 'RefactorStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repoId: {
+      displayName: 'RepoId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    repoSlug: {
-      displayName: 'RepoSlug';
+    repoPath: {
+      displayName: 'RepoPath';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,41 +107,57 @@ export namespace discoverCandidates {
       nullable: false;
       type: 'string';
     };
+    waveId: {
+      displayName: 'WaveId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.
+   * Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complexityScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuperprojectMember?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly heuristicId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly languageHint: ActionParam.PrimitiveType<'string'>;
+    readonly isCandidate: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastScannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastScannedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly orgPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly repoSlug: ActionParam.PrimitiveType<'string'>;
+    readonly refactorStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repoId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repoPath: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waveId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.
+     * Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: discoverCandidates.Params,
@@ -132,29 +172,34 @@ export namespace discoverCandidates {
 }
 
 /**
- * Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.
+ * Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [complexityScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuperprojectMember]
- * @param {ActionParam.PrimitiveType<"string">} languageHint
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScannedAt]
- * @param {ActionParam.PrimitiveType<"string">} orgPath
- * @param {ActionParam.PrimitiveType<"string">} repoSlug
+ * @param {ActionParam.PrimitiveType<"string">} [heuristicId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isCandidate
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastScannedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [refactorStatus]
+ * @param {ActionParam.PrimitiveType<"string">} repoId
+ * @param {ActionParam.PrimitiveType<"string">} repoPath
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [waveId]
  */
 export interface discoverCandidates extends ActionDefinition<discoverCandidates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'discoverCandidates';
-    description: 'Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.';
+    description: 'Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.';
     displayName: 'Discover Candidates';
     modifiedEntities: {
       FleetRepository: {

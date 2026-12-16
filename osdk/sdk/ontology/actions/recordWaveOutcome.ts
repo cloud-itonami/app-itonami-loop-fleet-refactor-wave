@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordWaveOutcome {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acceptanceVerdict: {
+      displayName: 'AcceptanceVerdict';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     adrReference: {
       displayName: 'AdrReference';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,12 +41,6 @@ export namespace recordWaveOutcome {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,8 +53,14 @@ export namespace recordWaveOutcome {
       nullable: false;
       type: 'string';
     };
-    ledgerPath: {
-      displayName: 'LedgerPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outcomeId: {
+      displayName: 'OutcomeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,20 +68,20 @@ export namespace recordWaveOutcome {
     recordedAt: {
       displayName: 'RecordedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    repositoriesTouched: {
-      displayName: 'RepositoriesTouched';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    testsPassed: {
-      displayName: 'TestsPassed';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    reposRefactored: {
+      displayName: 'ReposRefactored';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,41 +95,53 @@ export namespace recordWaveOutcome {
       nullable: false;
       type: 'string';
     };
+    waveId: {
+      displayName: 'WaveId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.
+   * Record the final outcome of a completed wave, including acceptance verdict and ADR reference.
    */
   export interface Params {
+    readonly acceptanceVerdict: ActionParam.PrimitiveType<'string'>;
+
     readonly adrReference: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ledgerPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly outcomeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly repositoriesTouched: ActionParam.PrimitiveType<'integer'>;
+    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly testsPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reposRefactored?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waveId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.
+     * Record the final outcome of a completed wave, including acceptance verdict and ADR reference.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordWaveOutcome.Params,
@@ -132,29 +156,32 @@ export namespace recordWaveOutcome {
 }
 
 /**
- * Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.
+ * Record the final outcome of a completed wave, including acceptance verdict and ADR reference.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} acceptanceVerdict
  * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} ledgerPath
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
- * @param {ActionParam.PrimitiveType<"integer">} repositoriesTouched
- * @param {ActionParam.PrimitiveType<"boolean">} [testsPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outcomeId
+ * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [reposRefactored]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [waveId]
  */
 export interface recordWaveOutcome extends ActionDefinition<recordWaveOutcome.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordWaveOutcome';
-    description: 'Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.';
+    description: 'Record the final outcome of a completed wave, including acceptance verdict and ADR reference.';
     displayName: 'Record Wave Outcome';
     modifiedEntities: {
       WaveOutcome: {

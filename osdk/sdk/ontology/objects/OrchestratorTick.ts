@@ -17,24 +17,32 @@ import type {
 
 export namespace OrchestratorTick {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationMs'
     | 'egressPermitted'
-    | 'entityId'
     | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'producedOutcome'
-    | 'residentRole'
+    | 'ontologyVerificationState'
+    | 'outcomeStatus'
+    | 'repositoryAnchorId'
+    | 'tickId'
     | 'tickNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executedWaves: RefactorWave.ObjectSet;
+    readonly advancesWave: RefactorWave.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +64,6 @@ export namespace OrchestratorTick {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutedAt'
      */
     readonly executedAt: $PropType['timestamp'] | undefined;
@@ -80,15 +82,27 @@ export namespace OrchestratorTick {
     /**
      *   property status: active
      *
-     *   display name: 'ProducedOutcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly producedOutcome: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResidentRole'
+     *   display name: 'OutcomeStatus'
      */
-    readonly residentRole: $PropType['string'] | undefined;
+    readonly outcomeStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TickId'
+     */
+    readonly tickId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface OrchestratorTick extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OrchestratorTick';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'tickId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OrchestratorTick.ObjectSet;
     props: OrchestratorTick.Props;
     linksType: OrchestratorTick.Links;
     strictProps: OrchestratorTick.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'tickId';
     apiName: 'OrchestratorTick';
-    description: 'A single execution tick of the resident loop orchestrator that advances one bounded wave.';
+    description: 'A single execution tick of the resident loop- orchestrator, recording one step of wave advancement.';
     displayName: 'Orchestrator Tick';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface OrchestratorTick extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedWaves: $ObjectMetadata.Link<RefactorWave, true>;
+      advancesWave: $ObjectMetadata.Link<RefactorWave, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'tickId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +199,6 @@ export interface OrchestratorTick extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutedAt'
        */
       executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -203,15 +217,27 @@ export interface OrchestratorTick extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProducedOutcome'
+       *   display name: 'OntologyVerificationState'
        */
-      producedOutcome: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidentRole'
+       *   display name: 'OutcomeStatus'
        */
-      residentRole: $PropertyDef<'string', 'nullable', 'single'>;
+      outcomeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TickId'
+       */
+      tickId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface OrchestratorTick extends $ObjectTypeDefinition {
     };
     rid: 'ri.OrchestratorTick';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'tickId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const OrchestratorTick = {
   type: 'object',
   apiName: 'OrchestratorTick',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'tickId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OrchestratorTick',
