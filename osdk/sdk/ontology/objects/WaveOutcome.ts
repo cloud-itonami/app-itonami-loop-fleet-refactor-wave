@@ -17,18 +17,21 @@ import type {
 
 export namespace WaveOutcome {
   export type PropertyKeys =
+    | 'acceptanceVerdict'
     | 'adrReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerPath'
+    | 'ontologyVerificationState'
+    | 'outcomeId'
     | 'recordedAt'
-    | 'repositoriesTouched'
-    | 'testsPassed'
+    | 'repositoryAnchorId'
+    | 'reposRefactored'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waveId';
 
   export interface Links {
     readonly producingWave: $SingleLinkAccessor<RefactorWave>;
@@ -38,9 +41,21 @@ export namespace WaveOutcome {
     /**
      *   property status: active
      *
+     *   display name: 'AcceptanceVerdict'
+     */
+    readonly acceptanceVerdict: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AdrReference'
      */
     readonly adrReference: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +71,6 @@ export namespace WaveOutcome {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,9 +83,15 @@ export namespace WaveOutcome {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutcomeId'
+     */
+    readonly outcomeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +101,15 @@ export namespace WaveOutcome {
     /**
      *   property status: active
      *
-     *   display name: 'RepositoriesTouched'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly repositoriesTouched: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestsPassed'
+     *   display name: 'ReposRefactored'
      */
-    readonly testsPassed: $PropType['boolean'] | undefined;
+    readonly reposRefactored: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace WaveOutcome {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveId'
+     */
+    readonly waveId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,17 +149,17 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WaveOutcome';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'outcomeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WaveOutcome.ObjectSet;
     props: WaveOutcome.Props;
     linksType: WaveOutcome.Links;
     strictProps: WaveOutcome.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'outcomeId';
     apiName: 'WaveOutcome';
-    description: 'A record of what happened during a wave, logged in the superproject ADR and tick/loop ledgers.';
-    displayName: 'Wave Outcome Record';
+    description: 'A recorded outcome of a completed refactor wave, including acceptance judgment and ADR reference.';
+    displayName: 'Wave Outcome';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +167,36 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       producingWave: $ObjectMetadata.Link<RefactorWave, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'outcomeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AcceptanceVerdict'
+       */
+      acceptanceVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AdrReference'
        */
       adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +212,6 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,9 +224,15 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerPath'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutcomeId'
+       */
+      outcomeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,15 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RepositoriesTouched'
+       *   display name: 'RepositoryAnchorId'
        */
-      repositoriesTouched: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestsPassed'
+       *   display name: 'ReposRefactored'
        */
-      testsPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      reposRefactored: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,10 +263,16 @@ export interface WaveOutcome extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveId'
+       */
+      waveId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WaveOutcome';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'outcomeId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const WaveOutcome = {
   type: 'object',
   apiName: 'WaveOutcome',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'outcomeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WaveOutcome',

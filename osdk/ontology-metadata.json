@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-wave": {
       "apiName": "advance-wave",
-      "description": "Advances the current wave by one tick, applying the active mission's refactoring steps to candidate repositories.",
+      "description": "Advance the current refactor wave to the next tick, processing the next batch of candidate repositories.",
       "displayName": "Advance Wave",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
+        "candidateCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidateCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -35,15 +53,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,31 +118,58 @@
             }
           }
         },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "missionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MissionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "status": {
+        "tickId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "tickCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TickCount",
-          "required": true,
+          "displayName": "TickId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -151,6 +187,15 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "waveId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WaveId",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +214,7 @@
     },
     "discover-candidates": {
       "apiName": "discover-candidates",
-      "description": "Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.",
+      "description": "Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.",
       "displayName": "Discover Candidates",
       "operations": [
         {
@@ -178,6 +223,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complexityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplexityScore",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,15 +256,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -267,21 +321,21 @@
             }
           }
         },
-        "isSuperprojectMember": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuperprojectMember",
-          "required": false,
-          "typeClasses": []
-        },
-        "languageHint": {
+        "heuristicId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LanguageHint",
+          "displayName": "HeuristicId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isCandidate": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCandidate",
           "required": true,
           "typeClasses": []
         },
@@ -291,25 +345,52 @@
           },
           "description": "",
           "displayName": "LastScannedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "orgPath": {
+        "refactorStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrgPath",
+          "displayName": "RefactorStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repoId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepoId",
           "required": true,
           "typeClasses": []
         },
-        "repoSlug": {
+        "repoPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RepoSlug",
+          "displayName": "RepoPath",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -329,6 +410,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "waveId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WaveId",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.discover-candidates",
@@ -336,7 +426,7 @@
     },
     "execute-orchestrator-tick": {
       "apiName": "execute-orchestrator-tick",
-      "description": "Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.",
+      "description": "Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.",
       "displayName": "Execute Orchestrator Tick",
       "operations": [
         {
@@ -345,6 +435,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,7 +459,7 @@
           },
           "description": "",
           "displayName": "DurationMs",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -369,15 +468,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,22 +542,40 @@
             }
           }
         },
-        "producedOutcome": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ProducedOutcome",
-          "required": false,
-          "typeClasses": []
-        },
-        "residentRole": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResidentRole",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "outcomeStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutcomeStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tickId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TickId",
+          "required": true,
           "typeClasses": []
         },
         "tickNumber": {
@@ -503,7 +611,7 @@
     },
     "record-wave-outcome": {
       "apiName": "record-wave-outcome",
-      "description": "Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.",
+      "description": "Record the final outcome of a completed wave, including acceptance verdict and ADR reference.",
       "displayName": "Record Wave Outcome",
       "operations": [
         {
@@ -512,6 +620,15 @@
         }
       ],
       "parameters": {
+        "acceptanceVerdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AcceptanceVerdict",
+          "required": true,
+          "typeClasses": []
+        },
         "adrReference": {
           "dataType": {
             "type": "string"
@@ -519,6 +636,15 @@
           "description": "",
           "displayName": "AdrReference",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -536,15 +662,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,12 +727,21 @@
             }
           }
         },
-        "ledgerPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LedgerPath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outcomeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutcomeId",
           "required": true,
           "typeClasses": []
         },
@@ -625,24 +751,24 @@
           },
           "description": "",
           "displayName": "RecordedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "repositoriesTouched": {
+        "reposRefactored": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RepositoriesTouched",
-          "required": true,
+          "displayName": "ReposRefactored",
+          "required": false,
           "typeClasses": []
         },
-        "testsPassed": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TestsPassed",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -663,6 +789,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "waveId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WaveId",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.record-wave-outcome",
@@ -670,7 +805,7 @@
     },
     "register-mission": {
       "apiName": "register-mission",
-      "description": "Registers a new mission objective (e.g. Mission A or Mission B) into the active wave sequence.",
+      "description": "Register a new mission objective for the fleet refactor orchestrator, specifying target orgs and execution mode.",
       "displayName": "Register Mission",
       "operations": [
         {
@@ -679,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -688,30 +832,12 @@
           "required": true,
           "typeClasses": []
         },
-        "createdByTick": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CreatedByTick",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,39 +903,75 @@
             }
           }
         },
-        "isActive": {
+        "isResident": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsResident",
           "required": false,
           "typeClasses": []
         },
-        "missionLabel": {
+        "missionId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MissionLabel",
+          "displayName": "MissionId",
           "required": true,
           "typeClasses": []
         },
-        "objectiveDescription": {
+        "missionName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObjectiveDescription",
+          "displayName": "MissionName",
           "required": true,
           "typeClasses": []
         },
-        "sourceFile": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceFile",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Priority",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetOrgs": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetOrgs",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-loop-fleet-refactor-wave under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CandidateHeuristic": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,10 +1111,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "matchedRepositories",
+          "apiName": "identifiedRepositories",
           "cardinality": "MANY",
-          "displayName": "matchedRepositories",
-          "linkTypeRid": "ri.CandidateHeuristic.heuristic-evaluates-repository.FleetRepository",
+          "displayName": "identifiedRepositories",
+          "linkTypeRid": "ri.CandidateHeuristic.heuristic-identifies-candidate.FleetRepository",
           "objectTypeApiName": "FleetRepository",
           "status": "ACTIVE"
         }
@@ -969,16 +1123,28 @@
         "aliases": [],
         "apiName": "CandidateHeuristic",
         "datasources": [],
-        "description": "A pure, portable .cljc predicate used to narrow the fleet down to plausible refactoring candidates.",
-        "displayName": "Candidate-Discovery Heuristic",
+        "description": "A pure predicate rule used to narrow the fleet down to plausible refactor candidates.",
+        "displayName": "Candidate Heuristic",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "heuristicId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CandidateHeuristic.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -997,18 +1163,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CandidateHeuristic.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CandidateHeuristic.entityId",
             "status": {
               "type": "active"
             },
@@ -1039,6 +1193,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "heuristicId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HeuristicId",
+            "rid": "ri.CandidateHeuristic.heuristicId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "heuristicName": {
             "dataType": {
               "type": "string"
@@ -1051,12 +1217,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPurePredicate": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPurePredicate",
-            "rid": "ri.CandidateHeuristic.isPurePredicate",
+            "displayName": "IsActive",
+            "rid": "ri.CandidateHeuristic.isActive",
             "status": {
               "type": "active"
             },
@@ -1087,12 +1253,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceNamespace": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceNamespace",
-            "rid": "ri.CandidateHeuristic.sourceNamespace",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CandidateHeuristic.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "predicateSource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PredicateSource",
+            "rid": "ri.CandidateHeuristic.predicateSource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CandidateHeuristic.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1126,14 +1316,14 @@
         },
         "rid": "ri.CandidateHeuristic",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "heuristicId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FleetRepository": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1145,17 +1335,17 @@
           "apiName": "containingWave",
           "cardinality": "ONE",
           "displayName": "containingWave",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefactorWave.wave-contains-candidate.FleetRepository",
+          "foreignKeyPropertyApiName": "waveId",
+          "linkTypeRid": "ri.RefactorWave.wave-contains-candidates.FleetRepository",
           "objectTypeApiName": "RefactorWave",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evaluatingHeuristic",
+          "apiName": "identifyingHeuristic",
           "cardinality": "ONE",
-          "displayName": "evaluatingHeuristic",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CandidateHeuristic.heuristic-evaluates-repository.FleetRepository",
+          "displayName": "identifyingHeuristic",
+          "foreignKeyPropertyApiName": "heuristicId",
+          "linkTypeRid": "ri.CandidateHeuristic.heuristic-identifies-candidate.FleetRepository",
           "objectTypeApiName": "CandidateHeuristic",
           "status": "ACTIVE"
         }
@@ -1164,7 +1354,7 @@
         "aliases": [],
         "apiName": "FleetRepository",
         "datasources": [],
-        "description": "An independent git repository under orgs/cloud-itonami/ that is a candidate for refactoring waves.",
+        "description": "An individual git repository within the cloud-itonami org tracked by the fleet orchestrator.",
         "displayName": "Fleet Repository",
         "icon": {
           "color": "#2D72D2",
@@ -1172,8 +1362,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "repoId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetRepository.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complexityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplexityScore",
+            "rid": "ri.FleetRepository.complexityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1192,18 +1406,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FleetRepository.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.FleetRepository.entityId",
             "status": {
               "type": "active"
             },
@@ -1234,24 +1436,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuperprojectMember": {
+          "heuristicId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuperprojectMember",
-            "rid": "ri.FleetRepository.isSuperprojectMember",
+            "displayName": "HeuristicId",
+            "rid": "ri.FleetRepository.heuristicId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "languageHint": {
+          "isCandidate": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LanguageHint",
-            "rid": "ri.FleetRepository.languageHint",
+            "displayName": "IsCandidate",
+            "rid": "ri.FleetRepository.isCandidate",
             "status": {
               "type": "active"
             },
@@ -1270,24 +1472,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orgPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrgPath",
-            "rid": "ri.FleetRepository.orgPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetRepository.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repoSlug": {
+          "refactorStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RepoSlug",
-            "rid": "ri.FleetRepository.repoSlug",
+            "displayName": "RefactorStatus",
+            "rid": "ri.FleetRepository.refactorStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepoId",
+            "rid": "ri.FleetRepository.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepoPath",
+            "rid": "ri.FleetRepository.repoPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetRepository.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1317,18 +1555,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waveId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WaveId",
+            "rid": "ri.FleetRepository.waveId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FleetRepository",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MissionObjective": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1337,10 +1587,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivenWaves",
+          "apiName": "governedWaves",
           "cardinality": "MANY",
-          "displayName": "drivenWaves",
-          "linkTypeRid": "ri.MissionObjective.mission-drives-wave.RefactorWave",
+          "displayName": "governedWaves",
+          "linkTypeRid": "ri.MissionObjective.mission-governs-wave.RefactorWave",
           "objectTypeApiName": "RefactorWave",
           "status": "ACTIVE"
         }
@@ -1349,7 +1599,7 @@
         "aliases": [],
         "apiName": "MissionObjective",
         "datasources": [],
-        "description": "A named mission (e.g. Mission A or Mission B) that defines the refactoring goal for a wave.",
+        "description": "A registered mission objective for the fleet refactor orchestrator, defining scope and intent.",
         "displayName": "Mission Objective",
         "icon": {
           "color": "#2D72D2",
@@ -1357,8 +1607,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "missionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MissionObjective.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1371,36 +1633,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdByTick": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CreatedByTick",
-            "rid": "ri.MissionObjective.createdByTick",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MissionObjective.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.MissionObjective.entityId",
             "status": {
               "type": "active"
             },
@@ -1431,48 +1669,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isResident": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MissionObjective.isActive",
+            "displayName": "IsResident",
+            "rid": "ri.MissionObjective.isResident",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missionLabel": {
+          "missionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissionLabel",
-            "rid": "ri.MissionObjective.missionLabel",
+            "displayName": "MissionId",
+            "rid": "ri.MissionObjective.missionId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "objectiveDescription": {
+          "missionName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObjectiveDescription",
-            "rid": "ri.MissionObjective.objectiveDescription",
+            "displayName": "MissionName",
+            "rid": "ri.MissionObjective.missionName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceFile": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceFile",
-            "rid": "ri.MissionObjective.sourceFile",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MissionObjective.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "priority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Priority",
+            "rid": "ri.MissionObjective.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.MissionObjective.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MissionObjective.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetOrgs": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetOrgs",
+            "rid": "ri.MissionObjective.targetOrgs",
             "status": {
               "type": "active"
             },
@@ -1506,14 +1792,14 @@
         },
         "rid": "ri.MissionObjective",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "missionId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OrchestratorTick": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1522,10 +1808,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "executedWaves",
+          "apiName": "advancesWave",
           "cardinality": "MANY",
-          "displayName": "executedWaves",
-          "linkTypeRid": "ri.OrchestratorTick.tick-executed-wave.RefactorWave",
+          "displayName": "advancesWave",
+          "linkTypeRid": "ri.OrchestratorTick.tick-advances-wave.RefactorWave",
           "objectTypeApiName": "RefactorWave",
           "status": "ACTIVE"
         }
@@ -1534,7 +1820,7 @@
         "aliases": [],
         "apiName": "OrchestratorTick",
         "datasources": [],
-        "description": "A single execution tick of the resident loop orchestrator that advances one bounded wave.",
+        "description": "A single execution tick of the resident loop- orchestrator, recording one step of wave advancement.",
         "displayName": "Orchestrator Tick",
         "icon": {
           "color": "#2D72D2",
@@ -1542,8 +1828,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "tickId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrchestratorTick.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1574,18 +1872,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.OrchestratorTick.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.OrchestratorTick.entityId",
             "status": {
               "type": "active"
             },
@@ -1628,24 +1914,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "producedOutcome": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ProducedOutcome",
-            "rid": "ri.OrchestratorTick.producedOutcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrchestratorTick.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "residentRole": {
+          "outcomeStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResidentRole",
-            "rid": "ri.OrchestratorTick.residentRole",
+            "displayName": "OutcomeStatus",
+            "rid": "ri.OrchestratorTick.outcomeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrchestratorTick.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tickId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TickId",
+            "rid": "ri.OrchestratorTick.tickId",
             "status": {
               "type": "active"
             },
@@ -1691,14 +2001,14 @@
         },
         "rid": "ri.OrchestratorTick",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "tickId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RefactorWave": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1710,34 +2020,52 @@
           "apiName": "candidateRepositories",
           "cardinality": "MANY",
           "displayName": "candidateRepositories",
-          "linkTypeRid": "ri.RefactorWave.wave-contains-candidate.FleetRepository",
+          "linkTypeRid": "ri.RefactorWave.wave-contains-candidates.FleetRepository",
           "objectTypeApiName": "FleetRepository",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ticks",
+          "cardinality": "ONE",
+          "displayName": "ticks",
+          "foreignKeyPropertyApiName": "tickId",
+          "linkTypeRid": "ri.OrchestratorTick.tick-advances-wave.RefactorWave",
+          "objectTypeApiName": "OrchestratorTick",
           "status": "ACTIVE"
         },
         {
           "apiName": "outcomes",
           "cardinality": "MANY",
           "displayName": "outcomes",
-          "linkTypeRid": "ri.RefactorWave.wave-produced-outcome.WaveOutcome",
+          "linkTypeRid": "ri.RefactorWave.wave-produces-outcome.WaveOutcome",
           "objectTypeApiName": "WaveOutcome",
           "status": "ACTIVE"
         },
         {
-          "apiName": "drivingMission",
+          "apiName": "governingMission",
           "cardinality": "ONE",
-          "displayName": "drivingMission",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MissionObjective.mission-drives-wave.RefactorWave",
+          "displayName": "governingMission",
+          "foreignKeyPropertyApiName": "missionId",
+          "linkTypeRid": "ri.MissionObjective.mission-governs-wave.RefactorWave",
           "objectTypeApiName": "MissionObjective",
           "status": "ACTIVE"
         },
         {
-          "apiName": "executingTick",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "executingTick",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrchestratorTick.tick-executed-wave.RefactorWave",
-          "objectTypeApiName": "OrchestratorTick",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.loop-fleet-refactor-wave-to-repository-anchor.RefactorWave",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.loop-fleet-refactor-wave-to-canonical-parent.RefactorWave",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1745,7 +2073,7 @@
         "aliases": [],
         "apiName": "RefactorWave",
         "datasources": [],
-        "description": "A bounded wave of refactoring work advanced per tick by the resident loop orchestrator.",
+        "description": "A single bounded wave of refactoring work across the fleet, advanced one tick at a time.",
         "displayName": "Refactor Wave",
         "icon": {
           "color": "#2D72D2",
@@ -1753,8 +2081,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "waveId",
         "properties": {
+          "candidateCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CandidateCount",
+            "rid": "ri.RefactorWave.candidateCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RefactorWave.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1791,18 +2143,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.RefactorWave.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1827,6 +2167,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.RefactorWave.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "missionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MissionId",
+            "rid": "ri.RefactorWave.missionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RefactorWave.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RefactorWave.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1839,24 +2227,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "tickId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.RefactorWave.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tickCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TickCount",
-            "rid": "ri.RefactorWave.tickCount",
+            "displayName": "TickId",
+            "rid": "ri.RefactorWave.tickId",
             "status": {
               "type": "active"
             },
@@ -1887,6 +2263,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "waveId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WaveId",
+            "rid": "ri.RefactorWave.waveId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "waveNumber": {
             "dataType": {
               "type": "integer"
@@ -1902,14 +2290,14 @@
         },
         "rid": "ri.RefactorWave",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "waveId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WaveOutcome": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1921,8 +2309,8 @@
           "apiName": "producingWave",
           "cardinality": "ONE",
           "displayName": "producingWave",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefactorWave.wave-produced-outcome.WaveOutcome",
+          "foreignKeyPropertyApiName": "waveId",
+          "linkTypeRid": "ri.RefactorWave.wave-produces-outcome.WaveOutcome",
           "objectTypeApiName": "RefactorWave",
           "status": "ACTIVE"
         }
@@ -1931,22 +2319,46 @@
         "aliases": [],
         "apiName": "WaveOutcome",
         "datasources": [],
-        "description": "A record of what happened during a wave, logged in the superproject ADR and tick/loop ledgers.",
-        "displayName": "Wave Outcome Record",
+        "description": "A recorded outcome of a completed refactor wave, including acceptance judgment and ADR reference.",
+        "displayName": "Wave Outcome",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "outcomeId",
         "properties": {
+          "acceptanceVerdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AcceptanceVerdict",
+            "rid": "ri.WaveOutcome.acceptanceVerdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "adrReference": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AdrReference",
             "rid": "ri.WaveOutcome.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaveOutcome.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1977,18 +2389,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.WaveOutcome.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2013,12 +2413,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LedgerPath",
-            "rid": "ri.WaveOutcome.ledgerPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaveOutcome.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outcomeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutcomeId",
+            "rid": "ri.WaveOutcome.outcomeId",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2449,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repositoriesTouched": {
+          "reposRefactored": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RepositoriesTouched",
-            "rid": "ri.WaveOutcome.repositoriesTouched",
+            "displayName": "ReposRefactored",
+            "rid": "ri.WaveOutcome.reposRefactored",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testsPassed": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "TestsPassed",
-            "rid": "ri.WaveOutcome.testsPassed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaveOutcome.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2084,61 +2496,195 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waveId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WaveId",
+            "rid": "ri.WaveOutcome.waveId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WaveOutcome",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "outcomeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "loopFleetRefactorWaveGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "loopFleetRefactorWaveGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.loop-fleet-refactor-wave-to-repository-anchor.RefactorWave",
+          "objectTypeApiName": "RefactorWave",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "loopFleetRefactorWaveDomainItems",
+          "cardinality": "MANY",
+          "displayName": "loopFleetRefactorWaveDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.loop-fleet-refactor-wave-to-canonical-parent.RefactorWave",
+          "objectTypeApiName": "RefactorWave",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLoopFleetRefactorWave",
-    "description": "Ontology for the resident loop orchestrator that discovers and advances bounded waves of refactoring across the cloud-itonami fleet of 100+ repositories.",
-    "displayName": "Loop Fleet Refactor Wave",
+    "description": "Ontology for the continuous orchestrator that advances bounded waves of refactoring across 100+ independent git repositories under orgs/cloud-itonami/.",
+    "displayName": "Fleet Refactor Wave Orchestrator",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-loop-fleet-refactor-wa-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

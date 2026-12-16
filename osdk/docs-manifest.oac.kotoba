@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-loop-fleet-refactor-wave
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.loopfleetrefactorwave.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-loop-fleet-refactor-wave")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4374)
+    (:md/sha256 "95eeea1d68377db4bc923a7d83e5545d815ebef7971f17ddbccbf6d1f07848cb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 3156)
+    (:md/sha256 "7d0d1772c19bf9b09cdb38b06b990cf6b371bb1c2fae7d0b0259e02d31f268d8"))
+
+)

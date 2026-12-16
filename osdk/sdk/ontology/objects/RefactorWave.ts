@@ -2,9 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FleetRepository } from './FleetRepository.js';
+import type { OrchestratorTick } from './OrchestratorTick.js';
 import type { WaveOutcome } from './WaveOutcome.js';
 import type { MissionObjective } from './MissionObjective.js';
-import type { OrchestratorTick } from './OrchestratorTick.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +22,46 @@ import type {
 
 export namespace RefactorWave {
   export type PropertyKeys =
+    | 'candidateCount'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isCompleted'
+    | 'missionId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
-    | 'tickCount'
+    | 'tickId'
     | 'updatedAt'
     | 'validationDigest'
+    | 'waveId'
     | 'waveNumber';
 
   export interface Links {
     readonly candidateRepositories: FleetRepository.ObjectSet;
-    readonly drivingMission: $SingleLinkAccessor<MissionObjective>;
-    readonly executingTick: $SingleLinkAccessor<OrchestratorTick>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingMission: $SingleLinkAccessor<MissionObjective>;
     readonly outcomes: WaveOutcome.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly ticks: $SingleLinkAccessor<OrchestratorTick>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CandidateCount'
+     */
+    readonly candidateCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +83,6 @@ export namespace RefactorWave {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +95,39 @@ export namespace RefactorWave {
     /**
      *   property status: active
      *
+     *   display name: 'IsCompleted'
+     */
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MissionId'
+     */
+    readonly missionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TickId'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TickCount'
-     */
-    readonly tickCount: $PropType['integer'] | undefined;
+    readonly tickId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +140,12 @@ export namespace RefactorWave {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveId'
+     */
+    readonly waveId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -134,16 +173,16 @@ export interface RefactorWave extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RefactorWave';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'waveId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RefactorWave.ObjectSet;
     props: RefactorWave.Props;
     linksType: RefactorWave.Links;
     strictProps: RefactorWave.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'waveId';
     apiName: 'RefactorWave';
-    description: 'A bounded wave of refactoring work advanced per tick by the resident loop orchestrator.';
+    description: 'A single bounded wave of refactoring work across the fleet, advanced one tick at a time.';
     displayName: 'Refactor Wave';
     icon: {
       type: 'blueprint';
@@ -152,21 +191,35 @@ export interface RefactorWave extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       candidateRepositories: $ObjectMetadata.Link<FleetRepository, true>;
-      drivingMission: $ObjectMetadata.Link<MissionObjective, false>;
-      executingTick: $ObjectMetadata.Link<OrchestratorTick, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingMission: $ObjectMetadata.Link<MissionObjective, false>;
       outcomes: $ObjectMetadata.Link<WaveOutcome, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      ticks: $ObjectMetadata.Link<OrchestratorTick, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'waveId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CandidateCount'
+       */
+      candidateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +241,6 @@ export interface RefactorWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +253,39 @@ export interface RefactorWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsCompleted'
+       */
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MissionId'
+       */
+      missionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TickId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TickCount'
-       */
-      tickCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      tickId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,13 +301,19 @@ export interface RefactorWave extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'WaveId'
+       */
+      waveId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'WaveNumber'
        */
       waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.RefactorWave';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'waveId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +323,7 @@ export const RefactorWave = {
   type: 'object',
   apiName: 'RefactorWave',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'waveId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RefactorWave',

@@ -17,24 +17,33 @@ import type {
 
 export namespace CandidateHeuristic {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'heuristicId'
     | 'heuristicName'
-    | 'isPurePredicate'
+    | 'isActive'
     | 'lastEvaluatedAt'
     | 'matchCount'
-    | 'sourceNamespace'
+    | 'ontologyVerificationState'
+    | 'predicateSource'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchedRepositories: FleetRepository.ObjectSet;
+    readonly identifiedRepositories: FleetRepository.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,12 +59,6 @@ export namespace CandidateHeuristic {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,15 +71,21 @@ export namespace CandidateHeuristic {
     /**
      *   property status: active
      *
+     *   display name: 'HeuristicId'
+     */
+    readonly heuristicId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'HeuristicName'
      */
     readonly heuristicName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPurePredicate'
+     *   display name: 'IsActive'
      */
-    readonly isPurePredicate: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace CandidateHeuristic {
     /**
      *   property status: active
      *
-     *   display name: 'SourceNamespace'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceNamespace: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PredicateSource'
+     */
+    readonly predicateSource: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +149,17 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CandidateHeuristic';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'heuristicId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CandidateHeuristic.ObjectSet;
     props: CandidateHeuristic.Props;
     linksType: CandidateHeuristic.Links;
     strictProps: CandidateHeuristic.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'heuristicId';
     apiName: 'CandidateHeuristic';
-    description: 'A pure, portable .cljc predicate used to narrow the fleet down to plausible refactoring candidates.';
-    displayName: 'Candidate-Discovery Heuristic';
+    description: 'A pure predicate rule used to narrow the fleet down to plausible refactor candidates.';
+    displayName: 'Candidate Heuristic';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,24 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchedRepositories: $ObjectMetadata.Link<FleetRepository, true>;
+      identifiedRepositories: $ObjectMetadata.Link<FleetRepository, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'heuristicId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +200,6 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,15 +212,21 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HeuristicId'
+       */
+      heuristicId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'HeuristicName'
        */
       heuristicName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPurePredicate'
+       *   display name: 'IsActive'
        */
-      isPurePredicate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceNamespace'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PredicateSource'
+       */
+      predicateSource: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface CandidateHeuristic extends $ObjectTypeDefinition {
     };
     rid: 'ri.CandidateHeuristic';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'heuristicId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const CandidateHeuristic = {
   type: 'object',
   apiName: 'CandidateHeuristic',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'heuristicId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CandidateHeuristic',

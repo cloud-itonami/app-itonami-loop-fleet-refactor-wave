@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeOrchestratorTick {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -20,7 +26,7 @@ export namespace executeOrchestratorTick {
     durationMs: {
       displayName: 'DurationMs';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     egressPermitted: {
@@ -28,12 +34,6 @@ export namespace executeOrchestratorTick {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executedAt: {
       displayName: 'ExecutedAt';
@@ -53,16 +53,28 @@ export namespace executeOrchestratorTick {
       nullable: false;
       type: 'string';
     };
-    producedOutcome: {
-      displayName: 'ProducedOutcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    residentRole: {
-      displayName: 'ResidentRole';
+    outcomeStatus: {
+      displayName: 'OutcomeStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    tickId: {
+      displayName: 'TickId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     tickNumber: {
@@ -86,16 +98,16 @@ export namespace executeOrchestratorTick {
   };
 
   /**
-   * Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.
+   * Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationMs: ActionParam.PrimitiveType<'double'>;
+    readonly durationMs?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +115,13 @@ export namespace executeOrchestratorTick {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly producedOutcome?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly residentRole?: ActionParam.PrimitiveType<'string'> | null;
+    readonly outcomeStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tickId: ActionParam.PrimitiveType<'string'>;
 
     readonly tickNumber: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace executeOrchestratorTick {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.
+     * Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeOrchestratorTick.Params,
@@ -132,21 +148,23 @@ export namespace executeOrchestratorTick {
 }
 
 /**
- * Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.
+ * Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} durationMs
+ * @param {ActionParam.PrimitiveType<"double">} [durationMs]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} executedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [producedOutcome]
- * @param {ActionParam.PrimitiveType<"string">} [residentRole]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outcomeStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} tickId
  * @param {ActionParam.PrimitiveType<"integer">} tickNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace executeOrchestratorTick {
 export interface executeOrchestratorTick extends ActionDefinition<executeOrchestratorTick.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeOrchestratorTick';
-    description: 'Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.';
+    description: 'Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.';
     displayName: 'Execute Orchestrator Tick';
     modifiedEntities: {
       OrchestratorTick: {

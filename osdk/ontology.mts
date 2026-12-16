@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,98 +34,120 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-loop-fleet-refactor-wave under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objFleetRepository = defineObject({
-  apiName: "FleetRepository",
-  displayName: "Fleet Repository",
-  pluralDisplayName: "Fleet Repositorys",
-  description: "An independent git repository under orgs/cloud-itonami/ that is a candidate for refactoring waves.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    repoSlug: str(),
-    orgPath: str(),
-    languageHint: str(),
-    isSuperprojectMember: bool(),
-    lastScannedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objRefactorWave = defineObject({
   apiName: "RefactorWave",
   displayName: "Refactor Wave",
   pluralDisplayName: "Refactor Waves",
-  description: "A bounded wave of refactoring work advanced per tick by the resident loop orchestrator.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A single bounded wave of refactoring work across the fleet, advanced one tick at a time.",
+  primaryKeyPropertyApiName: "waveId",
+  titlePropertyApiName: "waveId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    waveId: str(),
     waveNumber: int(),
-    tickCount: int(),
-    status: str(),
     startedAt: ts(),
     completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCompleted: bool(),
+    candidateCount: int(),
+    tickId: str(),
+    missionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,71 +155,26 @@ export const objRefactorWave = defineObject({
 
 export const objCandidateHeuristic = defineObject({
   apiName: "CandidateHeuristic",
-  displayName: "Candidate-Discovery Heuristic",
-  pluralDisplayName: "Candidate-Discovery Heuristics",
-  description: "A pure, portable .cljc predicate used to narrow the fleet down to plausible refactoring candidates.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  displayName: "Candidate Heuristic",
+  pluralDisplayName: "Candidate Heuristics",
+  description: "A pure predicate rule used to narrow the fleet down to plausible refactor candidates.",
+  primaryKeyPropertyApiName: "heuristicId",
+  titlePropertyApiName: "heuristicId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    heuristicId: str(),
     heuristicName: str(),
-    sourceNamespace: str(),
-    isPurePredicate: bool(),
-    matchCount: int(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWaveOutcome = defineObject({
-  apiName: "WaveOutcome",
-  displayName: "Wave Outcome Record",
-  pluralDisplayName: "Wave Outcome Records",
-  description: "A record of what happened during a wave, logged in the superproject ADR and tick/loop ledgers.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    adrReference: str(),
-    ledgerPath: str(),
-    repositoriesTouched: int(),
-    testsPassed: bool(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMissionObjective = defineObject({
-  apiName: "MissionObjective",
-  displayName: "Mission Objective",
-  pluralDisplayName: "Mission Objectives",
-  description: "A named mission (e.g. Mission A or Mission B) that defines the refactoring goal for a wave.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    missionLabel: str(),
-    objectiveDescription: str(),
-    sourceFile: str(),
+    predicateSource: str(),
     isActive: bool(),
-    createdByTick: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastEvaluatedAt: ts(),
+    matchCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +184,113 @@ export const objOrchestratorTick = defineObject({
   apiName: "OrchestratorTick",
   displayName: "Orchestrator Tick",
   pluralDisplayName: "Orchestrator Ticks",
-  description: "A single execution tick of the resident loop orchestrator that advances one bounded wave.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A single execution tick of the resident loop- orchestrator, recording one step of wave advancement.",
+  primaryKeyPropertyApiName: "tickId",
+  titlePropertyApiName: "tickId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    tickId: str(),
     tickNumber: int(),
     executedAt: ts(),
+    outcomeStatus: str(),
     durationMs: dbl(),
-    producedOutcome: bool(),
-    residentRole: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkWaveContainsCandidate = defineLink({
-  apiName: "waveContainsCandidate",
+export const objWaveOutcome = defineObject({
+  apiName: "WaveOutcome",
+  displayName: "Wave Outcome",
+  pluralDisplayName: "Wave Outcomes",
+  description: "A recorded outcome of a completed refactor wave, including acceptance judgment and ADR reference.",
+  primaryKeyPropertyApiName: "outcomeId",
+  titlePropertyApiName: "outcomeId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    outcomeId: str(),
+    adrReference: str(),
+    recordedAt: ts(),
+    acceptanceVerdict: str(),
+    reposRefactored: int(),
+    waveId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMissionObjective = defineObject({
+  apiName: "MissionObjective",
+  displayName: "Mission Objective",
+  pluralDisplayName: "Mission Objectives",
+  description: "A registered mission objective for the fleet refactor orchestrator, defining scope and intent.",
+  primaryKeyPropertyApiName: "missionId",
+  titlePropertyApiName: "missionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    missionId: str(),
+    missionName: str(),
+    registeredAt: ts(),
+    targetOrgs: str(),
+    isResident: bool(),
+    priority: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFleetRepository = defineObject({
+  apiName: "FleetRepository",
+  displayName: "Fleet Repository",
+  pluralDisplayName: "Fleet Repositorys",
+  description: "An individual git repository within the cloud-itonami org tracked by the fleet orchestrator.",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    repoId: str(),
+    repoPath: str(),
+    isCandidate: bool(),
+    lastScannedAt: ts(),
+    refactorStatus: str(),
+    complexityScore: dbl(),
+    waveId: str(),
+    heuristicId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkWaveContainsCandidates = defineLink({
+  apiName: "waveContainsCandidates",
   one: {
     object: objRefactorWave,
     metadata: {
@@ -244,34 +309,34 @@ export const linkWaveContainsCandidate = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "waveId",
 });
 
-export const linkHeuristicEvaluatesRepository = defineLink({
-  apiName: "heuristicEvaluatesRepository",
+export const linkTickAdvancesWave = defineLink({
+  apiName: "tickAdvancesWave",
   one: {
-    object: objCandidateHeuristic,
+    object: objOrchestratorTick,
     metadata: {
-      apiName: "matchedRepositories",
-      displayName: "matchedRepositories",
-      pluralDisplayName: "matchedRepositories",
+      apiName: "advancesWave",
+      displayName: "advancesWave",
+      pluralDisplayName: "advancesWave",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFleetRepository,
+    object: objRefactorWave,
     metadata: {
-      apiName: "evaluatingHeuristic",
-      displayName: "evaluatingHeuristic",
-      pluralDisplayName: "evaluatingHeuristic",
+      apiName: "ticks",
+      displayName: "ticks",
+      pluralDisplayName: "ticks",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "tickId",
 });
 
-export const linkWaveProducedOutcome = defineLink({
-  apiName: "waveProducedOutcome",
+export const linkWaveProducesOutcome = defineLink({
+  apiName: "waveProducesOutcome",
   one: {
     object: objRefactorWave,
     metadata: {
@@ -290,66 +355,131 @@ export const linkWaveProducedOutcome = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "waveId",
 });
 
-export const linkMissionDrivesWave = defineLink({
-  apiName: "missionDrivesWave",
+export const linkHeuristicIdentifiesCandidate = defineLink({
+  apiName: "heuristicIdentifiesCandidate",
+  one: {
+    object: objCandidateHeuristic,
+    metadata: {
+      apiName: "identifiedRepositories",
+      displayName: "identifiedRepositories",
+      pluralDisplayName: "identifiedRepositories",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFleetRepository,
+    metadata: {
+      apiName: "identifyingHeuristic",
+      displayName: "identifyingHeuristic",
+      pluralDisplayName: "identifyingHeuristic",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "heuristicId",
+});
+
+export const linkMissionGovernsWave = defineLink({
+  apiName: "missionGovernsWave",
   one: {
     object: objMissionObjective,
     metadata: {
-      apiName: "drivenWaves",
-      displayName: "drivenWaves",
-      pluralDisplayName: "drivenWaves",
+      apiName: "governedWaves",
+      displayName: "governedWaves",
+      pluralDisplayName: "governedWaves",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRefactorWave,
     metadata: {
-      apiName: "drivingMission",
-      displayName: "drivingMission",
-      pluralDisplayName: "drivingMission",
+      apiName: "governingMission",
+      displayName: "governingMission",
+      pluralDisplayName: "governingMission",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "missionId",
 });
 
-export const linkTickExecutedWave = defineLink({
-  apiName: "tickExecutedWave",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "loopFleetRefactorWaveToRepositoryAnchor",
   one: {
-    object: objOrchestratorTick,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "executedWaves",
-      displayName: "executedWaves",
-      pluralDisplayName: "executedWaves",
+      apiName: "loopFleetRefactorWaveGovernedRecords",
+      displayName: "loopFleetRefactorWaveGovernedRecords",
+      pluralDisplayName: "loopFleetRefactorWaveGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRefactorWave,
     metadata: {
-      apiName: "executingTick",
-      displayName: "executingTick",
-      pluralDisplayName: "executingTick",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "loopFleetRefactorWaveToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "loopFleetRefactorWaveDomainItems",
+      displayName: "loopFleetRefactorWaveDomainItems",
+      pluralDisplayName: "loopFleetRefactorWaveDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRefactorWave,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterMission = defineCreateObjectAction({
+  objectType: objMissionObjective,
+  apiName: "register-mission",
+  displayName: "Register Mission",
+  description: "Register a new mission objective for the fleet refactor orchestrator, specifying target orgs and execution mode.",
+  status: "active",
+  parameterConfiguration: {
+    missionId: reqStr(),
+    missionName: reqStr(),
+    registeredAt: reqTs(),
+    targetOrgs: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionDiscoverCandidates = defineCreateObjectAction({
   objectType: objFleetRepository,
   apiName: "discover-candidates",
   displayName: "Discover Candidates",
-  description: "Runs candidate-discovery heuristics against the fleet to narrow the repository set to plausible refactoring targets.",
+  description: "Run active candidate heuristics against the fleet to identify repositories eligible for refactoring.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    repoSlug: reqStr(),
-    orgPath: reqStr(),
-    languageHint: reqStr(),
+    repoId: reqStr(),
+    repoPath: reqStr(),
+    isCandidate: reqBool(),
+    lastScannedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,51 +492,13 @@ export const actionAdvanceWave = defineCreateObjectAction({
   objectType: objRefactorWave,
   apiName: "advance-wave",
   displayName: "Advance Wave",
-  description: "Advances the current wave by one tick, applying the active mission's refactoring steps to candidate repositories.",
+  description: "Advance the current refactor wave to the next tick, processing the next batch of candidate repositories.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    waveId: reqStr(),
     waveNumber: reqInt(),
-    tickCount: reqInt(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordWaveOutcome = defineCreateObjectAction({
-  objectType: objWaveOutcome,
-  apiName: "record-wave-outcome",
-  displayName: "Record Wave Outcome",
-  description: "Logs the outcome of a completed wave into the superproject ADR and the local tick/loop ledgers.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    adrReference: reqStr(),
-    ledgerPath: reqStr(),
-    repositoriesTouched: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterMission = defineCreateObjectAction({
-  objectType: objMissionObjective,
-  apiName: "register-mission",
-  displayName: "Register Mission",
-  description: "Registers a new mission objective (e.g. Mission A or Mission B) into the active wave sequence.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    missionLabel: reqStr(),
-    objectiveDescription: reqStr(),
-    sourceFile: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +511,32 @@ export const actionExecuteOrchestratorTick = defineCreateObjectAction({
   objectType: objOrchestratorTick,
   apiName: "execute-orchestrator-tick",
   displayName: "Execute Orchestrator Tick",
-  description: "Executes a single resident-loop tick, advancing one bounded wave of refactoring across the fleet.",
+  description: "Record and execute a single orchestrator tick, capturing timing, outcome status, and egress posture.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
+    tickId: reqStr(),
     tickNumber: reqInt(),
     executedAt: reqTs(),
-    durationMs: reqDbl(),
+    outcomeStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordWaveOutcome = defineCreateObjectAction({
+  objectType: objWaveOutcome,
+  apiName: "record-wave-outcome",
+  displayName: "Record Wave Outcome",
+  description: "Record the final outcome of a completed wave, including acceptance verdict and ADR reference.",
+  status: "active",
+  parameterConfiguration: {
+    outcomeId: reqStr(),
+    adrReference: reqStr(),
+    recordedAt: reqTs(),
+    acceptanceVerdict: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
